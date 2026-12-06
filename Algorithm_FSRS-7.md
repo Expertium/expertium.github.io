@@ -90,7 +90,7 @@ D formula for all other reviews:
 
 <img width="1374" height="733" alt="fig_d_updates" src="https://github.com/user-attachments/assets/0626efd9-53c4-4a6b-8052-fad317a73f1a" />
 
-(10-D)/9 has a damping effect: as D approaches 10, updates shrink so that D is never exactly 10, only *approaching* 10. Additionally, D is very slightly pulled toward the initial D for Easy. 0.01 and 0.99 were previously one optimizable parameter, but it turned out that using constants doesn't affect accuracy at all, so that parameter was removed.
+(10-D)/9 has a damping effect: as D approaches 10, updates shrink so that D is never exactly 10, only *approaching* 10. Additionally, D is very slightly pulled toward the initial D for Easy. 0.01 and 0.99 were previously one optimizable parameter, but it turned out that using constants doesn't affect accuracy at all, so that parameter was removed. Note that D_init(4) in this formula is *not* clamped.
 
 L is a new term that makes D depend on R, **but only when you press Again, not Hard, Good, or Easy**. In other words, **it makes difficulty updates depend on how likely you were to recall the card if you ended up forgetting it (pressing Again).** However, it only improves accuracy very mildly, and if someone wanted to simplify FSRS-7, this could easily be cut out. While our intuition suggests that D updates should vary greatly depending on whether you were on the brink of forgetting the card, it turns out that this has little effect.
 
